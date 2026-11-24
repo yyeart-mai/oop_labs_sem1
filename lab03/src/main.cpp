@@ -18,7 +18,6 @@ int main() {
     second += tokyo;
     second += paris;
 
-    std::cout << std::boolalpha;
     std::cout << "A = " << first << '\n';
     std::cout << "B = " << second << '\n';
     std::cout << "Paris in A: " << first.contains(paris) << '\n';
