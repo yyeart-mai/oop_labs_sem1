@@ -26,7 +26,6 @@ add_library(lab04_lib
     src/card.cpp
     src/credit.cpp
     src/deposit.cpp
-    src/input_utils.cpp
     src/product_collection.cpp
 )
 target_include_directories(lab04_lib PUBLIC include)

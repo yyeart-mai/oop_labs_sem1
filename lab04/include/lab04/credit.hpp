@@ -6,7 +6,7 @@
 
 namespace lab04 {
 
-class Credit : public BankProduct {
+class Credit final : public BankProduct {
     double sum_ = 0.0;
     double rate_ = 0.0;
     int years_ = 1;

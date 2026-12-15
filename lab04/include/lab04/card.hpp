@@ -6,7 +6,7 @@
 
 namespace lab04 {
 
-class Card : public BankProduct {
+class Card final : public BankProduct {
     double spending_ = 0.0;
     double rate_ = 0.0;
 

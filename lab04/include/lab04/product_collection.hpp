@@ -6,7 +6,7 @@
 
 namespace lab04 {
 
-class ProductCollection {
+class ProductCollection final {
     BankProduct** items_ = nullptr;
     std::size_t size_ = 0;
     std::size_t capacity_ = 0;

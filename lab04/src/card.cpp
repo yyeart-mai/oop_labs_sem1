@@ -3,8 +3,7 @@
 #include <cmath>
 #include <iostream>
 #include <stdexcept>
-
-#include "lab04/input_utils.hpp"
+#include <string>
 
 namespace lab04 {
 
@@ -40,9 +39,12 @@ void Card::Read(std::istream& is) {
     double rate{};
     double printed_metric{};
 
-    if (!ReadLabel(is, "Card:") || !ReadLabel(is, "spending=") || !(is >> spending) || !ReadLabel(is, "rate=") ||
-        !(is >> rate) || !ReadLabel(is, "metric=") || !(is >> printed_metric))
+    std::string label;
+    if (!std::getline(is >> std::ws, label, ':') || label != "Card" || !std::getline(is >> std::ws, label, '=') ||
+        label != "spending" || !(is >> spending) || !std::getline(is >> std::ws, label, '=') || label != "rate" ||
+        !(is >> rate) || !std::getline(is >> std::ws, label, '=') || label != "metric" || !(is >> printed_metric))
     {
+        is.setstate(std::ios::failbit);
         return;
     }
 

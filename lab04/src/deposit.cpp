@@ -3,8 +3,7 @@
 #include <cmath>
 #include <iostream>
 #include <stdexcept>
-
-#include "lab04/input_utils.hpp"
+#include <string>
 
 namespace lab04 {
 
@@ -51,10 +50,14 @@ void Deposit::Read(std::istream& is) {
     int cumulative{};
     double printed_metric{};
 
-    if (!ReadLabel(is, "Deposit:") || !ReadLabel(is, "sum=") || !(is >> sum) || !ReadLabel(is, "rate=") ||
-        !(is >> rate) || !ReadLabel(is, "years=") || !(is >> years) || !ReadLabel(is, "cumulative=") ||
-        !(is >> cumulative) || !ReadLabel(is, "metric=") || !(is >> printed_metric))
+    std::string label;
+    if (!std::getline(is >> std::ws, label, ':') || label != "Deposit" || !std::getline(is >> std::ws, label, '=') ||
+        label != "sum" || !(is >> sum) || !std::getline(is >> std::ws, label, '=') || label != "rate" ||
+        !(is >> rate) || !std::getline(is >> std::ws, label, '=') || label != "years" || !(is >> years) ||
+        !std::getline(is >> std::ws, label, '=') || label != "cumulative" || !(is >> cumulative) ||
+        !std::getline(is >> std::ws, label, '=') || label != "metric" || !(is >> printed_metric))
     {
+        is.setstate(std::ios::failbit);
         return;
     }
 
